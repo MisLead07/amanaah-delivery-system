@@ -50,3 +50,11 @@ Thumbs.db
 !frontend/mobile/android/gradle/wrapper/gradle-wrapper.jar
 !frontend/mobile/android/gradlew
 !frontend/mobile/android/gradlew.bat
+# Local AI/editor tooling
+**/.agents/
+**/.claude/
+**/.windsurf/
+
+# Local development artifacts
+backend/skills-lock.json
+backend/Electric Cycle Offer.png
