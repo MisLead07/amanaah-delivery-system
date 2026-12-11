@@ -1,0 +1,52 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/secrets/
+**/*.jks
+**/*.keystore
+
+# Node.js
+**/node_modules/
+**/dist/
+**/coverage/
+**/.npm/
+
+# Flutter and Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/flutter_*.png
+**/linked_*.ds
+**/unlinked.ds
+**/unlinked_spec.ds
+
+# Android / Gradle
+**/.gradle/
+**/local.properties
+**/captures/
+**/.cxx/
+
+# iOS
+**/Pods/
+**/.symlinks/
+**/Flutter/ephemeral/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Keep Android Gradle wrapper files
+!frontend/mobile/android/gradle/wrapper/gradle-wrapper.jar
+!frontend/mobile/android/gradlew
+!frontend/mobile/android/gradlew.bat

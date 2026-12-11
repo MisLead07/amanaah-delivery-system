@@ -1,0 +1,78 @@
+Project Name: Amanaah Delivery System
+
+1. Core Features (Mandatory)
+#	Feature	Description
+1	Authentication	Staff login and logout using JWT authentication. Securely store tokens and maintain sessions across app launches.
+2	Delivery Dashboard	Display today's assigned deliveries with household name, ITS ID, address and delivery status.
+3	Search & Filters	Search deliveries by household name or ITS ID and filter by Pending, Delivered and Failed status.
+4	Delivery Details	Display household information, contact number, address, calling functionality and map navigation.
+5	QR Code Scanning	Scan household QR codes and validate the scanned ITS ID against the assigned delivery.
+6	Delivery Completion	Mark deliveries as Delivered after successful QR verification. Prevent duplicate confirmations.
+7	Failed Delivery	Allow staff to mark deliveries as Failed with a predefined reason, such as Not at Home, Wrong Address or Refused.
+8	GPS & Timestamp	Capture the delivery staff's GPS coordinates and timestamp when a delivery is marked Delivered or Failed.
+9	Offline Delivery Access	Store assigned deliveries locally so staff can access household information without internet connectivity.
+10	Offline Update Queue	Persist delivery updates locally until they can be synchronized with the backend.
+11	Automatic Synchronization	Automatically synchronize pending updates when internet connectivity returns, with retry handling.
+12	Sync Status	Display Pending, Syncing, Synced and Failed synchronization states.
+13	Day-End Summary	Display total assigned, delivered, failed and pending deliveries for the day.
+14	Map View	Display household locations on a map using OpenStreetMap and allow staff to view their geographical locations.
+
+2. Additional Features (Selected)
+#	Feature	Description
+15	Admin Dashboard	Flutter Web application allowing administrators to manage delivery staff, manage households, assign deliveries and monitor delivery progress.
+16	Nearest Delivery Sorting	Calculate distances between the staff's current GPS location and assigned households. Display distances and allow nearest-first sorting, with external map navigation.
+17	Digital Signature	Allow recipients to provide digital signatures on the delivery staff's device. Store signatures locally and synchronize them when internet connectivity returns.
+
+3. Technical & Architectural Requirements
+#	Requirement	Description
+1	Clean Architecture	Separate presentation, domain and data layers.
+2	State Management	Flutter BLoC/Cubit for application state management.
+3	Local Database	Drift/SQLite for offline data and synchronization queues.
+4	Secure Storage	flutter_secure_storage for authentication tokens.
+5	Backend	Node.js, TypeScript, Express.js and PostgreSQL.
+6	Dependency Injection	GetIt for dependency management.
+7	Idempotent Synchronization	Prevent duplicate processing of delivery updates during retries.
+8	Error Handling	Handle API failures, network issues, invalid QR codes, permissions and database errors.
+
+4. Submission Deliverables
+#	Deliverable	Description
+1	Git Repository	Complete source code with meaningful commit history.
+2	Android APK	Installable Android release APK.
+3	iOS Build	Application tested using the iOS Simulator.
+4	Seed Data	Minimum 20 sample deliveries with matching household QR codes.
+5	README	Setup instructions, architecture, folder structure, packages and known limitations.
+6	Screenshots	Screenshots demonstrating major application features.
+7	Demo Recording	3–5 minute recording demonstrating functionality, offline operation and synchronization.
+8	Conclusion	Architectural decisions, trade-offs and project outcomes.
+
+Development Phases:
+Architecture: Feature-First Clean Architecture, emphasizing:
+- Separation of Concerns
+- Single Responsibility Principle (SRP)
+- Readability and maintainability
+- Scalability and reliability
+
+Phase 1 – System Design
+1. Finalize all features and functional modules.
+2. Identify module responsibilities and interactions.
+3. Finalize the Flutter and backend folder structures.
+
+Phase 2 – Database Design
+1. Identify entities and relationships.
+2. Finalize database tables, fields, data types and constraints.
+3. Design the complete PostgreSQL schema using dbdiagram.io.
+
+Phase 3 – Project Setup & Development
+1. Initialize Flutter mobile application.
+2. Initialize Flutter Web admin application.
+3. Initialize Node.js + TypeScript + Express backend.
+4. Configure PostgreSQL, Prisma and environment variables.
+5. Implement modules sequentially, starting with Authentication.
+
+Phase 4 – Testing & Validation
+1. Unit testing.
+2. Widget and integration testing.
+3. API and database testing.
+4. Offline functionality and synchronization testing.
+5. End-to-end workflow testing.
+Development rule: Complete, test and stabilize each module before moving to the next.

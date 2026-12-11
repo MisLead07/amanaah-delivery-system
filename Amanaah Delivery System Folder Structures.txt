@@ -1,0 +1,139 @@
+Amanaah Delivery System Folder Structure:
+
+amaanah-delivery-system/
+│
+├── mobile/                              # Flutter Mobile Application
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── fonts/
+│   │
+│   ├── lib/
+│   │   ├── core/
+│   │   │   ├── config/
+│   │   │   ├── constants/
+│   │   │   ├── database/
+│   │   │   ├── di/
+│   │   │   ├── errors/
+│   │   │   ├── network/
+│   │   │   ├── router/
+│   │   │   ├── services/
+│   │   │   ├── storage/
+│   │   │   ├── theme/
+│   │   │   └── utils/
+│   │   │
+│   │   ├── features/
+│   │   │   ├── authentication/
+│   │   │   │   ├── services/
+│   │   │   │   ├── repository/
+│   │   │   │   ├── bloc/
+│   │   │   │   └── screens/
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   ├── deliveries/
+│   │   │   ├── delivery_details/
+│   │   │   ├── qr_scanner/
+│   │   │   ├── proof_of_delivery/
+│   │   │   ├── map/
+│   │   │   ├── synchronization/
+│   │   │   └── summary/
+│   │   │
+│   │   ├── app.dart
+│   │   └── main.dart
+│   │
+│   ├── test/
+│   └── pubspec.yaml
+│
+├── admin/                               # Flutter Web Admin Dashboard
+│   ├── assets/
+│   ├── lib/
+│   │   ├── core/
+│   │   │   ├── config/
+│   │   │   ├── constants/
+│   │   │   ├── di/
+│   │   │   ├── errors/
+│   │   │   ├── network/
+│   │   │   ├── router/
+│   │   │   ├── theme/
+│   │   │   └── utils/
+│   │   │
+│   │   ├── features/
+│   │   │   ├── authentication/
+│   │   │   ├── dashboard/
+│   │   │   ├── staff_management/
+│   │   │   ├── household_management/
+│   │   │   ├── delivery_assignments/
+│   │   │   └── delivery_monitoring/
+│   │   │
+│   │   ├── app.dart
+│   │   └── main.dart
+│   │
+│   ├── test/
+│   └── pubspec.yaml
+│
+├── backend/                             # Node.js + TypeScript Backend
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   ├── migrations/
+│   │   └── seed.ts
+│   │
+│   ├── src/
+│   │   ├── config/
+│   │   │
+│   │   ├── core/
+│   │   │   ├── middleware/
+│   │   │   ├── exceptions/
+│   │   │   ├── utils/
+│   │   │   └── types/
+│   │   │
+│   │   ├── modules/
+│   │   │   ├── authentication/
+│   │   │   │   ├── urls.ts
+│   │   │   │   ├── views.ts
+│   │   │   │   ├── serializers.ts
+│   │   │   │   └── services.ts
+│   │   │   │
+│   │   │   ├── users/
+│   │   │   ├── households/
+│   │   │   ├── deliveries/
+│   │   │   ├── assignments/
+│   │   │   ├── synchronization/
+│   │   │   └── summary/
+│   │   │
+│   │   ├── app.ts
+│   │   └── server.ts
+│   │
+│   ├── tests/
+│   ├── .env
+│   ├── .env.example
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── docs/
+│   ├── database/
+│   │   └── schema.dbml
+│   ├── api/
+│   └── screenshots/
+│
+├── .gitignore
+└── README.md
+
+Frontend Feature Level Structure:
+
+feature_name/
+├── services/
+├── repository/
+├── bloc/
+│   ├── feature_cubit.dart
+│   └── feature_state.dart
+└── screens/
+    ├── feature_screen.dart
+    └── widgets/
+
+Backend module level structure:
+
+module_name/
+├── urls.ts
+├── views.ts
+├── serializers.ts
+└── services.ts
