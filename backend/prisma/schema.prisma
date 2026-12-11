@@ -1,0 +1,143 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  DELIVERY_PARTNER
+}
+
+enum DeliveryStatus {
+  PENDING
+  DELIVERED
+  FAILED
+}
+
+enum FailureReason {
+  NOT_AT_HOME
+  WRONG_ADDRESS
+  REFUSED
+}
+
+enum SyncOperationType {
+  MARK_DELIVERED
+  MARK_FAILED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  fullName     String   @map("full_name") @db.VarChar(150)
+  email        String   @unique @db.VarChar(255)
+  phone        String   @unique @db.VarChar(20)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         UserRole @default(DELIVERY_PARTNER)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  refreshTokens     RefreshToken[]
+  assignedDeliveries Delivery[] @relation("AssignedTo")
+  createdDeliveries Delivery[] @relation("AssignedBy")
+  deliveryProofs    DeliveryProof[] @relation("RecordedBy")
+  syncOperations   SyncOperation[] @relation("PerformedBy")
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.VarChar(255)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("refresh_tokens")
+}
+
+model Household {
+  id            String   @id @default(uuid()) @db.Uuid
+  qrToken       String   @unique @map("qr_token") @db.VarChar(255)
+  householdName String   @map("household_name") @db.VarChar(150)
+  contactNumber String   @map("contact_number") @db.VarChar(20)
+  address       String   @db.Text
+  area          String?  @db.VarChar(100)
+  city          String?  @db.VarChar(100)
+  postalCode    String?  @map("postal_code") @db.VarChar(20)
+  latitude      Decimal? @db.Decimal(10, 7)
+  longitude     Decimal? @db.Decimal(10, 7)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  deliveries Delivery[]
+
+  @@map("households")
+}
+
+model Delivery {
+  id           String         @id @default(uuid()) @db.Uuid
+  courierCode  String         @unique @map("courier_code") @db.VarChar(100)
+  householdId  String         @map("household_id") @db.Uuid
+  assignedTo   String         @map("assigned_to") @db.Uuid
+  assignedBy   String         @map("assigned_by") @db.Uuid
+  scheduledDate DateTime      @map("scheduled_date") @db.Date
+  status       DeliveryStatus @default(PENDING)
+  failureReason FailureReason? @map("failure_reason")
+  assignedAt   DateTime       @map("assigned_at") @db.Timestamptz
+  completedAt  DateTime?      @map("completed_at") @db.Timestamptz
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+
+  household      Household       @relation(fields: [householdId], references: [id])
+  deliveryPartner User            @relation("AssignedTo", fields: [assignedTo], references: [id])
+  assigner        User            @relation("AssignedBy", fields: [assignedBy], references: [id])
+  proof           DeliveryProof?
+  syncOperations  SyncOperation[]
+
+  @@index([assignedTo, scheduledDate])
+  @@index([status, scheduledDate])
+  @@index([householdId, scheduledDate])
+  @@map("deliveries")
+}
+
+model DeliveryProof {
+  id           String   @id @default(uuid()) @db.Uuid
+  deliveryId   String   @unique @map("delivery_id") @db.Uuid
+  recordedBy   String   @map("recorded_by") @db.Uuid
+  scannedItsId String   @map("scanned_its_id") @db.VarChar(50)
+  latitude     Decimal  @db.Decimal(10, 7)
+  longitude    Decimal  @db.Decimal(10, 7)
+  recordedAt   DateTime @map("recorded_at") @db.Timestamptz
+  signaturePath String  @map("signature_path") @db.VarChar(500)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  delivery Delivery @relation(fields: [deliveryId], references: [id])
+  recorder User     @relation("RecordedBy", fields: [recordedBy], references: [id])
+
+  @@map("delivery_proofs")
+}
+
+model SyncOperation {
+  operationId     String            @id @map("operation_id") @db.Uuid
+  deliveryId      String            @map("delivery_id") @db.Uuid
+  performedBy     String            @map("performed_by") @db.Uuid
+  operationType   SyncOperationType @map("operation_type")
+  requestPayload  Json              @map("request_payload") @db.JsonB
+  responsePayload Json?             @map("response_payload") @db.JsonB
+  processedAt     DateTime?         @map("processed_at") @db.Timestamptz
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  delivery Delivery @relation(fields: [deliveryId], references: [id])
+  performer User     @relation("PerformedBy", fields: [performedBy], references: [id])
+
+  @@index([deliveryId, createdAt])
+  @@map("sync_operations")
+}
