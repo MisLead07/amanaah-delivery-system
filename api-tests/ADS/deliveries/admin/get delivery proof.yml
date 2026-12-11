@@ -1,0 +1,18 @@
+info:
+  name: get delivery proof
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/deliveries/0b3e18dc-faf0-4ab4-b3b4-136d527b6036/proof"
+  auth:
+    type: bearer
+    token: "{{adminAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,32 @@
+info:
+  name: create sync operation
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/sync/operations"
+  body:
+    type: json
+    data: |-
+      {
+        "operationId": "33929292-9999-4999-8999-999111991191",
+        "deliveryId": "d665ca3d-c396-43aa-98d7-acbbe232da47",
+        "qrToken": "f34e056c-8f43-4a72-aa5b-ce1aa5256736",
+        "operationType": "MARK_DELIVERED",
+        "scannedItsId": "12345678",
+        "signaturePath": "signatures/fake-user/nonexistent.png",
+        "latitude": 19.0596,
+        "longitude": 72.8295,
+        "recordedAt": "2026-12-09T18:30:00.000Z"
+      }
+  auth:
+    type: bearer
+    token: "{{partnerAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,27 @@
+info:
+  name: register delivery partner
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/users"
+  body:
+    type: json
+    data: |-
+      {
+        "fullName": "Delivery Partner 4",
+        "email": "deliverypartner4@gmail.com",
+        "phone": "9444444444",
+        "password": "12345678"
+      }
+  auth:
+    type: bearer
+    token: "{{adminAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

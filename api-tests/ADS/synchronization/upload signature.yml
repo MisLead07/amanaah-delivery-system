@@ -1,0 +1,25 @@
+info:
+  name: upload signature
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/sync/signatures"
+  body:
+    type: multipart-form
+    data:
+      - name: signature
+        type: file
+        value:
+          - d:\Portfolio Projects\amaanah-delivery-system\api-tests\ADS\Electric Cycle Offer.png
+  auth:
+    type: bearer
+    token: "{{partnerAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

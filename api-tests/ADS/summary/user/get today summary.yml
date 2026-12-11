@@ -1,0 +1,18 @@
+info:
+  name: get today summary
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/summary/daily"
+  auth:
+    type: bearer
+    token: "{{partnerAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

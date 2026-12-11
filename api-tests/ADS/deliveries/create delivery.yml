@@ -1,0 +1,27 @@
+info:
+  name: create delivery
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/deliveries"
+  body:
+    type: json
+    data: |-
+      {
+        "courierCode": "ADS-DEL-20-12-26-009",
+        "householdId": "f7ae755c-23b7-4e09-a113-99b7e8f8b75a",
+        "assignedTo": "42c7ed4a-841a-495c-836e-a0d213d82abb",
+        "scheduledDate": "2026-12-20"
+      }
+  auth:
+    type: bearer
+    token: "{{adminAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

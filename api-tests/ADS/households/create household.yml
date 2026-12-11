@@ -1,0 +1,31 @@
+info:
+  name: create household
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/households"
+  body:
+    type: json
+    data: |-
+      {
+        "householdName": "Sadriwala Family",
+        "contactNumber": "3333333333",
+        "address": "Bunglow no. 7, Main Market",
+        "area": "Badi Sadri",
+        "city": "Chittorgarh",
+        "postalCode": "312403",
+        "latitude": 24.4134,
+        "longitude": 74.4733
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
