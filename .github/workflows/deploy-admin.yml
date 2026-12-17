@@ -1,0 +1,56 @@
+
+name: Build and Deploy ADS Admin
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/admin/**'
+      - '.github/workflows/deploy-admin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: frontend/admin
+        run: flutter pub get
+
+      - name: Build Flutter Web
+        working-directory: frontend/admin
+        run: |
+          flutter build web --release \
+            --dart-define=API_BASE_URL=https://ads.ilahym.com/api \
+            --no-source-maps
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push admin image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend/admin
+          file: frontend/admin/Dockerfile.runtime
+          push: true
+          tags: |
+            ghcr.io/mislead07/ads-admin:latest
+            ghcr.io/mislead07/ads-admin:${{ github.sha }}
